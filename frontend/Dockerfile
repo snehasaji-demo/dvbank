@@ -1,4 +1,6 @@
-FROM node:16-alpine
+FROM node:18-alpine
+
+RUN sed -i 's#http://#https://#g' /etc/apk/repositories && apk upgrade --no-cache
 
 WORKDIR /app
 
@@ -6,14 +8,12 @@ WORKDIR /app
 RUN addgroup node root
 
 # Copy package.json first
-COPY package.json ./
-
+COPY package.json ./\n
 # Install dependencies and create package-lock.json
 RUN npm install
 
 # Copy the rest of the application
-COPY . .
-
+COPY . .\n
 # Set correct permissions
 RUN chown -R node:node /app
 
