@@ -405,7 +405,13 @@ def master_login(current_user):
     data = request.get_json()
     master_password = data.get('password', '')
 
-    if master_password == "MasterAdmin@2024!":
+    # Load master password from environment variable
+    expected_master_password = os.getenv("MASTER_ADMIN_PASSWORD")
+
+    if expected_master_password is None:
+        return jsonify({'error': 'Master password not configured on server'}), 500
+
+    if master_password == expected_master_password:
         return jsonify({'message': 'Admin access granted', 'admin': True})
 
     return jsonify({'error': 'Invalid master password'}), 403
