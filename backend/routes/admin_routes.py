@@ -81,9 +81,10 @@ def ping_host(current_user):
 def dns_lookup(current_user):
     domain = request.args.get('domain', '')
 
+    # Fix: Changed shell=True to shell=False and passed command as a list
     proc = subprocess.Popen(
-        f"nslookup {domain}",
-        shell=True,
+        ["nslookup", domain],
+        shell=False,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE
     )
