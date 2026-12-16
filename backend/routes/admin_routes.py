@@ -118,7 +118,7 @@ def fetch_avatar(current_user):
     data = request.get_json()
     avatar_url = data.get('avatar_url')
 
-    response = requests.get(avatar_url, verify=False)
+    response = requests.get(avatar_url)
     avatar_data = base64.b64encode(response.content).decode('utf-8')
 
     return jsonify({'avatar_base64': avatar_data})
