@@ -232,7 +232,9 @@ def preview_email(current_user):
     template = data.get('template', '')
     recipient = data.get('recipient', '')
 
-    rendered = render_template_string(template, recipient=recipient)
+    # Fix for CWE-96: Server-Side Template Injection.
+    # User-provided 'template' content is now safely escaped before rendering.
+    rendered = render_template_string("{{ user_template | e }}", user_template=template, recipient=recipient)
 
     return jsonify({'preview': rendered})
 
